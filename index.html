@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PricePilot – Jämför priser från hundratals butiker. Hitta alltid bästa priset på elektronik, datorer, mobiltelefoner och mer.">
+  <title>PricePilot – Hitta bästa priset</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+
+      <!-- Logotyp -->
+      <a href="#" class="logo" onclick="goToHome()" aria-label="PricePilot startsida">
+        <svg class="logo-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="18" cy="18" r="18" fill="#0d47a1"/>
+          <path d="M18 8 L28 18 L18 28 L8 18 Z" fill="none" stroke="#4ecca3" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="18" cy="18" r="4" fill="#4ecca3"/>
+          <line x1="18" y1="4" x2="18" y2="8" stroke="#4ecca3" stroke-width="2" stroke-linecap="round"/>
+          <line x1="28" y1="18" x2="32" y2="18" stroke="#4ecca3" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="logo-text">Price<span>Pilot</span></span>
+      </a>
+
+      <!-- Sökfält (header) -->
+      <div class="header-search">
+        <input
+          type="search"
+          class="search-input"
+          placeholder="Sök produkt, kategori eller varumärke…"
+          aria-label="Sök produkter">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="header-nav" role="navigation" aria-label="Huvudnavigation">
+        <a href="#" class="nav-link" onclick="goToHome(); return false;">Hem</a>
+        <a href="#categories" class="nav-link">Kategorier</a>
+        <button class="fav-nav-btn" onclick="goToFavorites()" aria-label="Mina favoriter">
+          ❤️ Favoriter
+          <span class="fav-count" style="display:none;" aria-live="polite"></span>
+        </button>
+      </nav>
+
+      <!-- Mobilmenyknapp -->
+      <button class="mobile-menu-btn" id="mobile-menu-btn"
+              aria-expanded="false" aria-controls="mobile-menu" aria-label="Öppna meny">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobilmeny -->
+    <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobilnavigation">
+      <div style="padding: 8px 0;">
+        <input type="search" class="search-input"
+               placeholder="Sök produkter…"
+               style="width:100%; padding:10px 14px; border:1.5px solid #e5e7eb; border-radius:8px; font-size:0.95rem;"
+               aria-label="Sök produkter">
+      </div>
+      <a href="#" class="nav-link" onclick="goToHome(); return false;">🏠 Hem</a>
+      <a href="#categories" class="nav-link">📂 Kategorier</a>
+      <a href="#" class="nav-link" onclick="goToFavorites(); return false;">❤️ Favoriter</a>
+      <a href="#deals" class="nav-link">🔥 Erbjudanden</a>
+    </div>
+  </header>
+
+  <!-- ===== STARTSIDA ===== -->
+  <div id="home-page">
+
+    <!-- Hero -->
+    <section class="hero" role="banner">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-badge">
+            ✨ <span>Demo-version – Se demopriser-varning längst ned</span>
+          </div>
+          <h1>Hitta bästa priset.<br><span class="accent">Varje gång.</span></h1>
+          <p class="hero-sub">
+            Jämför priser från flera butiker och gör smartare köp.
+            Spara tid – och pengar.
+          </p>
+
+          <!-- Hero-sökfält -->
+          <div class="hero-search-wrap">
+            <div class="hero-search-box" role="search">
+              <input
+                type="search"
+                id="hero-search"
+                class="search-input"
+                placeholder="Vad letar du efter? T.ex. iPhone 16, RTX 5070…"
+                aria-label="Sök produkter">
+              <button onclick="heroSearch()" aria-label="Sök">
+                <span>🔍</span> Sök
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat">📦 <strong>22+</strong> produkter</div>
+            <div class="hero-stat">🏪 <strong>10+</strong> fiktiva butiker</div>
+            <div class="hero-stat">💰 <strong>Alltid</strong> bästa priset</div>
+            <div class="hero-stat">⭐ <strong>Jämför</strong> gratis</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KATEGORIER ===== -->
+    <section class="section-sm" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Populära kategorier</h2>
+            <p class="section-subtitle">Bläddra bland produkter efter kategori</p>
+          </div>
+        </div>
+        <div class="categories-scroll" id="category-cards" role="list" aria-label="Produktkategorier">
+          <!-- Renderas av JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SÖKRESULTAT (dold som standard) ===== -->
+    <section class="section hidden" id="results-section">
+      <div class="container">
+        <div class="filter-bar">
+          <span class="filter-label">Sortera:</span>
+          <select id="sort-select" class="sort-select" aria-label="Sorteringsalternativ">
+            <option value="relevance">Relevans</option>
+            <option value="price-asc">Lägsta pris</option>
+            <option value="price-desc">Högsta pris</option>
+            <option value="rating">Bästa betyg</option>
+            <option value="popularity">Populäraste</option>
+          </select>
+          <span id="results-count" class="results-count" aria-live="polite"></span>
+          <button class="clear-search-btn clear-search" onclick="clearSearch()" aria-label="Rensa sökning">
+            ✕ Rensa
+          </button>
+        </div>
+        <div class="products-grid" id="search-results" role="list" aria-label="Sökresultat">
+          <!-- Renderas av JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== POPULÄRA PRODUKTER ===== -->
+    <section class="section" id="popular-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Populära produkter</h2>
+            <p class="section-subtitle">Mest efterfrågade just nu</p>
+          </div>
+          <a href="#" class="btn btn-secondary btn-sm"
+             onclick="currentCategory=''; performSearch(); return false;">
+            Visa alla →
+          </a>
+        </div>
+        <div class="products-grid" id="popular-products" role="list" aria-label="Populära produkter">
+          <!-- Renderas av JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ERBJUDANDEN ===== -->
+    <section class="section" id="deals" style="background: linear-gradient(to bottom, #fff, #f0f9ff);">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="deals-badge">🔥 Veckans erbjudanden</div>
+            <h2 class="section-title">Populära erbjudanden</h2>
+            <p class="section-subtitle">
+              Tidsbegränsade rabatter – demopriser för demonstrationsändamål
+            </p>
+          </div>
+        </div>
+        <div class="deals-grid" id="deals-products" role="list" aria-label="Erbjudanden">
+          <!-- Renderas av JS -->
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /home-page -->
+
+  <!-- ===== FAVORITSIDA ===== -->
+  <div id="favorites-page" class="hidden">
+    <section class="section">
+      <div class="container">
+        <div class="favorites-page-header">
+          <button class="btn btn-secondary" onclick="goToHome()" aria-label="Tillbaka till startsidan">
+            ← Tillbaka
+          </button>
+          <div>
+            <h1 style="font-size:1.8rem;">❤️ Mina favoriter</h1>
+            <p style="color:var(--color-text-secondary);">Dina sparade produkter</p>
+          </div>
+        </div>
+        <div class="products-grid" id="favorites-container" role="list" aria-label="Favoriter">
+          <!-- Renderas av JS -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== SIDFOT ===== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="18" cy="18" r="18" fill="#1565c0"/>
+              <path d="M18 8 L28 18 L18 28 L8 18 Z" fill="none" stroke="#4ecca3" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="18" cy="18" r="4" fill="#4ecca3"/>
+            </svg>
+            <span class="logo-text">Price<span>Pilot</span></span>
+          </div>
+          <p class="footer-desc">
+            PricePilot hjälper dig hitta bästa priset på elektronik, datorer, mobiltelefoner och mer.
+            Jämför priser enkelt och spara pengar.
+          </p>
+          <div class="footer-demo-badge" style="margin-top:16px; display:inline-block;">
+            ⚠️ Demo-version med fiktiva priser
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kategorier</h4>
+          <div class="footer-links">
+            <a href="#" onclick="currentCategory='datorer'; performSearch(); goToHome(); return false;">Datorer</a>
+            <a href="#" onclick="currentCategory='grafikkort'; performSearch(); goToHome(); return false;">Grafikkort</a>
+            <a href="#" onclick="currentCategory='mobiltelefoner'; performSearch(); goToHome(); return false;">Mobiltelefoner</a>
+            <a href="#" onclick="currentCategory='horlurar'; performSearch(); goToHome(); return false;">Hörlurar</a>
+            <a href="#" onclick="currentCategory='gaming'; performSearch(); goToHome(); return false;">Gaming</a>
+            <a href="#" onclick="currentCategory='hemelektronik'; performSearch(); goToHome(); return false;">Hemelektronik</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>PricePilot</h4>
+          <div class="footer-links">
+            <a href="#">Om oss</a>
+            <a href="#">Hur det fungerar</a>
+            <a href="#">Butiksinformation</a>
+            <a href="#">Karriär</a>
+            <a href="#">Kontakt</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Hjälp</h4>
+          <div class="footer-links">
+            <a href="#">Vanliga frågor</a>
+            <a href="#">Prisvakt</a>
+            <a href="#">Recensioner</a>
+            <a href="#">Prissätta en produkt</a>
+            <a href="#">API</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 PricePilot. Byggd med ❤️ i Sverige.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Integritetspolicy</a>
+          <a href="#">Användarvillkor</a>
+          <a href="#">Cookies</a>
+        </div>
+        <span style="color:rgba(255,255,255,0.4); font-size:0.78rem;">
+          ⚠️ Alla priser och butiker är fiktiva demodata
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== PRODUKTMODAL ===== -->
+  <div id="product-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Produktdetaljer">
+    <!-- Renderas dynamiskt av JS -->
+  </div>
+
+  <!-- ===== JÄMFÖRELSEMODAL ===== -->
+  <div id="compare-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Jämför produkter">
+    <div class="modal-backdrop" onclick="closeModal('compare-modal')"></div>
+    <div class="modal-content compare-modal-content">
+      <button class="modal-close" onclick="closeModal('compare-modal')" aria-label="Stäng jämförelse">×</button>
+      <h2 style="margin-bottom:20px;">⚖️ Produktjämförelse</h2>
+      <div class="compare-modal-cols">
+        <!-- Renderas dynamiskt -->
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="compare-spec-table">
+          <thead>
+            <tr>
+              <th style="min-width:160px;">Specifikation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Renderas dynamiskt -->
+          </tbody>
+        </table>
+      </div>
+      <p class="demo-notice" style="margin-top:16px;">
+        ⚠️ Alla priser och data är fiktiva demodata för demonstrationsändamål.
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== JÄMFÖR-BAR (sticky botten) ===== -->
+  <div id="compare-bar" class="compare-bar hidden" role="complementary" aria-label="Produkter att jämföra">
+    <span class="compare-bar-label">⚖️ Jämförelselista:</span>
+    <div class="compare-bar-items">
+      <!-- Renderas dynamiskt -->
+    </div>
+    <span class="compare-bar-hint"></span>
+    <button class="btn btn-accent compare-now-btn" onclick="openCompareModal()" disabled>
+      Jämför nu →
+    </button>
+  </div>
+
+  <!-- ===== TOAST-CONTAINER ===== -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ===== SCROLL TILL TOPPEN ===== -->
+  <button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+          aria-label="Scrolla till toppen">▲</button>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script src="js/products.js"></script>
+  <script src="js/product-detail.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
